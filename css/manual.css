@@ -1,0 +1,118 @@
+:root {
+  --ink: #232323;
+  --blue: #1d4ed8;
+  --blue-dark: #173ea5;
+  --red: #dc2626;
+  --paper: #fff;
+  --soft: #eef4ff;
+  --line: #cbd5e1;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 48px) 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+h1, h2, h3,
+body > font,
+font[size="6"] {
+  color: var(--blue);
+}
+
+body > br:first-child { display: none; }
+
+p { margin: 0.75em 0; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+body > p:first-of-type img {
+  display: block;
+  max-width: 192px;
+  margin: 0 auto;
+}
+
+font { font-family: inherit; }
+
+body > font[size="6"] {
+  display: block;
+  font-size: clamp(1.55rem, 5vw, 2.25rem) !important;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 8px 0 18px;
+}
+
+hr {
+  height: 3px;
+  border: 0;
+  margin: 20px 0;
+  background: linear-gradient(90deg, var(--blue), #60a5fa, var(--blue));
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+td, th {
+  padding: 10px;
+  vertical-align: top;
+  border: 1px solid var(--line);
+}
+
+th { background: var(--soft); }
+
+td img { display: block; margin: 0 auto; }
+
+a {
+  color: var(--blue-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover, a:focus { color: var(--red); }
+
+body > p:last-of-type a,
+body > p a[href="index.html"] {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body > p:last-of-type a:hover,
+body > p a[href="index.html"]:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  body { padding: 14px 12px 32px; font-size: 15px; }
+  table, tbody, tr, td, th { display: block; width: 100%; }
+  td, th { border: 0; border-bottom: 1px solid var(--line); }
+  td img { max-height: 220px; }
+}
+
+@media print {
+  body { max-width: none; padding: 0; }
+  a[href]::after { content: none; }
+  hr { background: #000; }
+}
